@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1 class="text-3xl font-semibold mb-6 text-blue-300">🔐 Encode Message</h1>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="bg-red-500/20 border border-red-400 text-red-300 p-3 rounded-xl mb-4 animate-pulse">
+      {% for m in messages %} <p>{{ m }}</p> {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<form method="post" enctype="multipart/form-data" class="space-y-6">
+  <div>
+    <label class="block text-gray-300 text-left mb-2 font-medium">Select Image (PNG/BMP)</label>
+    <input type="file" name="image" accept=".png,.bmp" required
+      class="block w-full text-gray-200 border border-gray-600 p-2 rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-400">
+  </div>
+
+  <div>
+    <label class="block text-gray-300 text-left mb-2 font-medium">Enter Message</label>
+    <textarea name="message" rows="5" required placeholder="Type your secret message..."
+      class="w-full rounded-lg p-3 bg-transparent border border-gray-600 text-gray-200 focus:ring-2 focus:ring-blue-400"></textarea>
+  </div>
+
+  <button type="submit" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-xl font-semibold w-full">
+    Encode & Download
+  </button>
+</form>
+{% endblock %}

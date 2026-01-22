@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title or "Stegano" }}</title>
+
+    <!-- ✅ Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ✅ GSAP for smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+      body {
+        background: radial-gradient(circle at top right, #1e3a8a, #0f172a);
+        color: white;
+        font-family: 'Inter', sans-serif;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      button {
+        transition: all 0.3s ease;
+      }
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen flex flex-col justify-center items-center text-center">
+    <nav class="fixed top-0 left-0 right-0 p-4 flex justify-center glass z-50">
+      <div class="flex space-x-6 text-white text-lg">
+        <a href="{{ url_for('index') }}" class="hover:text-blue-300 transition">Home</a>
+        <a href="{{ url_for('encode') }}" class="hover:text-blue-300 transition">Encode</a>
+        <a href="{{ url_for('decode') }}" class="hover:text-blue-300 transition">Decode</a>
+      </div>
+    </nav>
+
+    <main id="main" class="mt-24 p-8 rounded-2xl glass w-full max-w-3xl shadow-lg">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="mt-12 text-sm text-gray-400">
+      © {{ 2025 }} Sanjiv R | Computer Science Engeneering
+    </footer>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+  </body>
+</html>
